@@ -22,7 +22,11 @@ object ScheduleApi {
             val lessons = mutableListOf<Lesson>()
             for (i in 0 until array.length()) {
                 val item = array.getJSONObject(i)
-                lessons.add(Lesson(item.getInt("day"), item.getString("subject"), item.getString("start"), item.getString("end")))
+                lessons.add(Lesson(
+                    item.getInt("day"), item.getString("subject"),
+                    item.getString("start"), item.getString("end"),
+                    item.optString("room", "")
+                ))
             }
             ScheduleStore.save(context, lessons)
             context.getSharedPreferences("belltime_schedule", Context.MODE_PRIVATE).edit()
