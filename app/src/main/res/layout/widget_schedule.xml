@@ -1,0 +1,25 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/widget_bg">
+    <TextView android:id="@+id/widget_day" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="РАСПИСАНИЕ"
+        android:textColor="#B9C4FF" android:textSize="12sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/widget_subject" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Добавь уроки в приложении"
+        android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"
+        android:layout_marginTop="8dp"/>
+    <TextView android:id="@+id/widget_time" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="—"
+        android:textColor="#C5CBE5" android:textSize="12sp"/>
+    <TextView android:id="@+id/widget_countdown" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="Открой BellTime"
+        android:textColor="#9AAEFF" android:textSize="24sp" android:textStyle="bold"
+        android:layout_marginTop="12dp"/>
+    <TextView android:id="@+id/widget_next" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Расписание на день"
+        android:textColor="#C5CBE5" android:textSize="12sp"
+        android:layout_marginTop="4dp"/>
+</LinearLayout>
