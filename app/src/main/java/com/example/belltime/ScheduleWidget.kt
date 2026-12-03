@@ -51,14 +51,14 @@ class ScheduleWidget : AppWidgetProvider() {
                         val end = LocalTime.parse(current.end, fmt)
                         val duration = java.time.Duration.between(now, end)
                         val mins = duration.toMinutes().coerceAtLeast(0)
-                        views.setTextViewText(R.id.widget_subject, current.subject)
+                        views.setTextViewText(R.id.widget_subject, current.subject + if (current.room.isNotBlank()) " · каб. ${current.room}" else "")
                         views.setTextViewText(R.id.widget_time, "${current.start} – ${current.end}")
                         views.setTextViewText(R.id.widget_countdown, "До перемены: ${mins} мин")
-                        views.setTextViewText(R.id.widget_next, next?.let { "Дальше: ${it.subject} · ${it.start}" } ?: "Следующих уроков сегодня нет")
+                        views.setTextViewText(R.id.widget_next, next?.let { "Дальше: ${it.subject} · ${it.start}" + if (it.room.isNotBlank()) " · каб. ${it.room}" else "" } ?: "Следующих уроков сегодня нет")
                     }
                     next != null -> {
                         val mins = java.time.Duration.between(now, LocalTime.parse(next.start, fmt)).toMinutes().coerceAtLeast(0)
-                        views.setTextViewText(R.id.widget_subject, "Следующий урок: ${next.subject}")
+                        views.setTextViewText(R.id.widget_subject, "Следующий урок: ${next.subject}" + if (next.room.isNotBlank()) " · каб. ${next.room}" else "")
                         views.setTextViewText(R.id.widget_time, "Начало в ${next.start}")
                         views.setTextViewText(R.id.widget_countdown, "До урока: ${mins} мин")
                         views.setTextViewText(R.id.widget_next, "Сейчас перемена")
