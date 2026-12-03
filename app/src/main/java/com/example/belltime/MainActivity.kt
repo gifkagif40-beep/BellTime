@@ -48,9 +48,9 @@ class MainActivity : Activity() {
     }
 
     private fun showLessons(lessons: List<Lesson>) {
-        listView.text = if (lessons.isEmpty()) "Пока расписание не опубликовано." else days.mapIndexed { index, day ->
+        listView.text = if (lessons.isEmpty()) "Пока расписание 8А не опубликовано." else "РАСПИСАНИЕ · 8А\n\n" + days.mapIndexed { index, day ->
             val dayLessons = lessons.filter { it.day == index + 1 }.sortedBy { it.start }
-            if (dayLessons.isEmpty()) "${day.uppercase()}\nНет уроков" else "${day.uppercase()}\n" + dayLessons.mapIndexed { i, l -> "${i + 1}. ${l.start}–${l.end}  ${l.subject}" }.joinToString("\n")
+            if (dayLessons.isEmpty()) "${day.uppercase()}\nНет уроков" else "${day.uppercase()}\n" + dayLessons.mapIndexed { i, l -> "${i + 1}. ${l.start}–${l.end}  ${l.subject}" + if (l.room.isNotBlank()) "  ·  каб. ${l.room}" else "" }.joinToString("\n")
         }.joinToString("\n\n")
     }
 
