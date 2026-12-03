@@ -1,0 +1,15 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#101429">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BellTime" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Общее расписание твоего класса" android:textColor="#AAB4D5" android:textSize="14sp" android:layout_marginTop="4dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#1B2140" android:padding="18dp" android:layout_marginTop="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="РАСПИСАНИЕ НА НЕДЕЛЮ" android:textColor="#AAB8FF" android:textStyle="bold" android:textSize="12sp"/>
+            <TextView android:id="@+id/schedule_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Загружаем расписание…" android:textColor="#B8C2E3" android:textSize="13sp" android:layout_marginTop="8dp"/>
+            <TextView android:id="@+id/schedule_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Подключаемся к общей базе…" android:textColor="#FFFFFF" android:textSize="15sp" android:lineSpacingExtra="7dp" android:paddingTop="14dp"/>
+        </LinearLayout>
+        <Button android:id="@+id/refresh_button" android:layout_width="match_parent" android:layout_height="54dp" android:text="Обновить расписание" android:textAllCaps="false" android:backgroundTint="#6879EE" android:layout_marginTop="16dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Расписание общее для всех. Если администратор изменит его, новые данные появятся после обновления приложения и на виджете." android:textColor="#8994B8" android:textSize="12sp" android:layout_marginTop="18dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Добавить виджет: удерживай палец на пустом месте рабочего стола → Виджеты → BellTime." android:textColor="#8994B8" android:textSize="12sp" android:layout_marginTop="12dp"/>
+    </LinearLayout>
+</ScrollView>
