@@ -15,7 +15,7 @@ object ScheduleStore {
             val array = JSONArray(raw)
             for (i in 0 until array.length()) {
                 val o = array.getJSONObject(i)
-                result.add(Lesson(o.getInt("day"), o.getString("subject"), o.getString("start"), o.getString("end")))
+                result.add(Lesson(o.getInt("day"), o.getString("subject"), o.getString("start"), o.getString("end"), o.optString("room", "")))
             }
         } catch (_: Exception) {}
         return result
@@ -25,7 +25,7 @@ object ScheduleStore {
         val array = JSONArray()
         lessons.forEach {
             array.put(JSONObject().put("day", it.day).put("subject", it.subject)
-                .put("start", it.start).put("end", it.end))
+                .put("start", it.start).put("end", it.end).put("room", it.room))
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, array.toString()).apply()
     }
